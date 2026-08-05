@@ -17,3 +17,8 @@ class RegistrationState(StatesGroup):
     notifications = State()
 
     notification_time = State()
+
+
+class PracticeState(StatesGroup):
+
+    question = State()

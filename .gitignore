@@ -1,0 +1,18 @@
+# Виртуальное окружение
+.venv/
+
+# Переменные окружения
+.env
+
+# База данных
+data/database.db
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+
+# Настройки VS Code
+.vscode/
+
+# Логи
+*.log

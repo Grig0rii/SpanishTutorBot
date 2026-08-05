@@ -62,8 +62,8 @@ class UserRepository:
     @staticmethod
     async def finish_registration(
         user: User,
-        language: str,
-        level: str,
+        data: dict,
+        notification_time: str | None,
     ):
 
         async with session_factory() as session:
@@ -75,8 +75,16 @@ class UserRepository:
 
             if db_user:
 
-                db_user.language = language
-                db_user.level = level
+                db_user.language = data["language"]
+                db_user.level = data["level"]
+                db_user.goal = data["goal"]
+                db_user.daily_time = data["daily_time"]
+                db_user.email = data.get("email")
+                db_user.notifications_enabled = data.get(
+                    "notifications_enabled",
+                    False,
+                )
+                db_user.notification_time = notification_time
                 db_user.is_registered = True
 
                 await session.commit()

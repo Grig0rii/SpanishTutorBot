@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime
+from sqlalchemy import Boolean, DateTime, Integer, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -22,6 +22,31 @@ class User(Base):
     language: Mapped[str] = mapped_column(default="ru")
 
     level: Mapped[str] = mapped_column(default="A1")
+
+    goal: Mapped[str | None] = mapped_column(
+        String(128),
+        nullable=True,
+    )
+
+    daily_time: Mapped[int | None] = mapped_column(
+        Integer,
+        nullable=True,
+    )
+
+    email: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True,
+    )
+
+    notifications_enabled: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+    )
+
+    notification_time: Mapped[str | None] = mapped_column(
+        String(5),
+        nullable=True,
+    )
 
     is_registered: Mapped[bool] = mapped_column(
         Boolean,

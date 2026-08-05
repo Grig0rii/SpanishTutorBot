@@ -7,3 +7,13 @@ class RegistrationState(StatesGroup):
     language = State()
 
     level = State()
+
+    goal = State()
+
+    daily_time = State()
+
+    email = State()
+
+    notifications = State()
+
+    notification_time = State()
